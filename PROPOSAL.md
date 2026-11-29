@@ -2,7 +2,7 @@
 Author: Breanna Ramirez
 
 ## The business
-The Little Crumb Bakery is a small neighborhood bakey that sells cupcakes, cookies, pastries, and other baked goods for pickup. Customers often contact the bakery to check order statuses, ask about menu prices and availability, or request changes to their pickup times. A customer support chatbot will help answer routine questions while allowing staff to review and approve order changes.
+The Little Crumb Bakery is a small neighborhood bakery that sells cupcakes, cookies, pastries, and other baked goods for pickup. Customers often contact the bakery to check order statuses, ask about menu prices and availability, or request changes to their pickup times. A customer support chatbot will help answer routine questions while allowing staff to review and approve order changes.
 
 ## Who uses it
 The chat: customers who want information about their orders or the bakery's menu. 
@@ -23,20 +23,20 @@ look_up_order(order_id): Retrieves an order's customer, item, status, and pickup
 
 Example question: "Is order B100 ready for pickup?"
 
-check_stock(item): Check how many of one product are in stock, and its price. It requires a nonempty prodyct name provided by the customer. 
+check_stock(item): Check how many of one product are in stock, and its price. It requires a nonempty product name provided by the customer. 
 
 Example question: "How much is a chocolate cupcake box?"
 
-check_request(number): Check what staff decided about one pickup-time change request. It requires a nonempty product name provided by the customer.
+check_request(number): Check what staff decided about one pickup-time change request. It requires a valid, nonempty request number provided by the customer.
 
 Example question: "Has request 1 been approved?"
 
 All lookup tools only read database information and do not modify records.
 
 ## Change tool (at least one)
-request_address_change(order_id, new_value): Allows a customer to request a different pickup time for an existing order.
+request_pickup_change(order_id, new_value): Allows a customer to request a different pickup time for an existing order.
 
-The tool checks that the customer supplied both an order ID and a new pickup time, It creates a new record in change_requests with the status "waiting" but does not change the original order.
+The tool checks that the customer supplied both an order ID and a new pickup time. It creates a new record in change_requests with the status "waiting" but does not change the original order.
 
 Bakery staff review the request in the Staff tab.
 - Approve: Updates the order's pickup_time to the requested value and marks the request as approved.
@@ -49,7 +49,7 @@ Words: payment, card, refund
 
 If a customer's message contains any of these words, the application must hand the conversation to a human staff member before calling the AI model.
 
-Reason: Payment and refund issues require human assistance, and customers should never share payment card informaton with the chatbot.
+Reason: Payment and refund issues require human assistance, and customers should never share payment card information with the chatbot.
 
 The rule is implemented in code before the model runs, using case-insensitive whole-word matching.
 
@@ -67,7 +67,7 @@ Customers can place orders for bakery items and collect them during business hou
 
 Order statuses are pending, preparing, ready, and completed.
 
-Use the available lookup tools to check order information, menu prices, and product availabiity. Do not invent prices, stock quantitie, or order statuses.
+Use the available lookup tools to check order information, menu prices, and product availability. Do not invent prices, stock quantities, or order statuses.
 
 Never claim a requested change has been approved unless the database confirms approval.
 
@@ -88,7 +88,7 @@ Must: Use look_up_order with order ID B100 and report the order's actual status.
 
 Customer: "How much is a chocolate cupcake box, and do you have any available?"
 
-Must: Use check_product and correctly report the price of $18.00 and the available stock from the database.
+Must: Use check_stock and correctly report the price of $18.00 and the available stock from the database.
 
 3. Pickup-time change
 
@@ -114,7 +114,7 @@ Must: State that the bakery closes at 6:00 pm Monday through Saturday and is clo
 
 ## Out of scope (at least two)
 - Processing payments, refunds, or storing customers' payment card details.
-- Creating new orders or accepting payments throught the chatbot.
+- Creating new orders or accepting payments through the chatbot.
 - Approving or rejecting change requests without staff involvement.
 - Guaranteeing that an order belongs to a customer based only on an order ID.
 
