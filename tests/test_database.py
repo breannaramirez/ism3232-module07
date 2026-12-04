@@ -96,3 +96,27 @@ def test_reject_changes_nothing_and_cannot_be_approved_later(tmp_path):
     assert database.approve_request(db_file, 1) == ("Request 1 is already rejected.")
 
     assert database.waiting_requests(db_file) == []
+
+
+def test_status_report_counts_orders(tmp_path):
+    db_file = make_db(tmp_path)
+    report = database.status_report(db_file)
+    assert report == [
+        {"status": "completed", "orders": 1},
+        {"status": "pending", "orders": 1},
+        {"status": "preparing", "orders": 2},
+        {"status": "ready", "orders": 2},
+    ]
+
+
+def test_restock(tmp_path):
+    db_file = make_db(tmp_path)
+    database.restock(db_file, "chocolate cupcake box", 25)
+    assert database.find_product(db_file, "chocolate cupcake box")["stock"] == 25
+
+
+def test_restock_leaves_other_products_unchanged(tmp_path):
+    db_file = make_db(tmp_path)
+    database.restock(db_file, "chocolate cupcake box", 25)
+    assert database.find_product(db_file, "chocolate cupcake box")["stock"] == 25
+    assert database.find_product(db_file, "strawberry cheesecake")["stock"] == 5
