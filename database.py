@@ -156,3 +156,14 @@ def status_report(db_file):
 def restock(db_file, name, stock):
     """Set how many of one bakery product are in stock."""
     change(db_file, "UPDATE products SET stock = ? WHERE name = ?", (stock, name))
+
+
+def reset_database(db_file):
+    """Delete all three tables, then build them again from schema.sql."""
+    conn = sqlite3.connect(db_file)
+    conn.execute("DROP TABLE IF EXISTS change_requests")
+    conn.execute("DROP TABLE IF EXISTS products")
+    conn.execute("DROP TABLE IF EXISTS orders")
+    conn.commit()
+    conn.close()
+    create_tables(db_file)
