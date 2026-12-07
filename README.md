@@ -1,7 +1,7 @@
 
 # The Little Crumb Bakery Support Agent
 
-[![Demo video]( )
+[![Demo video](https://img.youtube.com/vi/o6CEG3ph46s/0.jpg)](https://www.youtube.com/watch?v=o6CEG3ph46s)
 
 ## What it does
 
